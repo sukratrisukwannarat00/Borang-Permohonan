@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ms">
 <head>
@@ -42,19 +41,6 @@
            class="form-control"
            placeholder="Masukkan nama pemohon"
             required>
-
-</div>
-
-
-<div class="mb-3">
-
-    <label class="form-label">No. Pendaftaran</label>
-
-    <input type="text"
-           name="no_pendaftaran"
-           class="form-control"
-           placeholder="Masukkan nombor pendaftaran"
-                  required>
 
 </div>
 

@@ -15,7 +15,6 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
     // Ambil data daripada borang
     $nama = trim($_POST['nama'] ?? '');
-    $no_pendaftaran = trim($_POST['no_pendaftaran'] ?? '');
     $kelas = trim($_POST['kelas'] ?? '');
     $tarikh_cuti = $_POST['tarikh_cuti'] ?? '';
     $sebab = trim($_POST['sebab'] ?? '');
@@ -23,7 +22,6 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     // Semak input
     if (
         $nama === '' ||
-        $no_pendaftaran === '' ||
         $kelas === '' ||
         $tarikh_cuti === '' ||
         $sebab === ''
@@ -34,7 +32,6 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
   // Simpan  Session
     $_SESSION['permohonan'] = [
         'nama' => $nama,
-        'no_pendaftaran' => $no_pendaftaran,
         'kelas' => $kelas,
         'tarikh_cuti' => $tarikh_cuti,
         'sebab' => $sebab
@@ -51,14 +48,13 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     // Simpan data dalam MySQL
     $stmt = $conn->prepare(
         "INSERT INTO permohonan
-        (nama, no_pendaftaran, kelas, tarikh_cuti, sebab)
-        VALUES (?, ?, ?, ?, ?)"
+        (nama, kelas, tarikh_cuti, sebab)
+        VALUES (?, ?, ?, ?)"
     );
 
     $stmt->bind_param(
         "sssss",
         $nama,
-        $no_pendaftaran,
         $kelas,
         $tarikh_cuti,
         $sebab
@@ -134,10 +130,6 @@ function papar($maklumat) {
                     <?= papar($data['nama']); ?>
                 </p>
 
-                <p>
-                    <strong>No. Pendaftaran:</strong>
-                    <?= papar($data['no_pendaftaran']); ?>
-                </p>
 
                 <p>
                     <strong>Kelas:</strong>
