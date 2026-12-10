@@ -1,94 +1,148 @@
+<
 <!DOCTYPE html>
 <html lang="ms">
 <head>
-
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Borang Permohonan Cuti</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 </head>
-<body>
-    <div class="container mt-5">
-    
+
+<body class="bg-light">
+
+<div class="container mt-5">
+
+    <!-- BUTTON SESSION, COOKIES, MYSQL -->
     <div class="d-flex justify-content-end gap-2 mb-4">
 
-        <button type="button" class="btn btn-primary">
+        <a href="index.php?paparan=session"
+           class="btn btn-primary">
             Session
-        </button>
+        </a>
 
-        <button type="button" class="btn btn-secondary">
+        <a href="index.php?paparan=cookies"
+           class="btn btn-secondary">
             Cookies
-        </button>
+        </a>
 
-        <button type="button" class="btn btn-success">
+        <a href="index.php?paparan=mysql"
+           class="btn btn-success">
             MySQL
-        </button>
+        </a>
 
     </div>
 
-    <form action="proses.php" method="POST">
-    <h2 class="text-center mb-4">
-        Borang Permohonan Cuti
-    </h2>
+    <!-- TAJUK BORANG -->
+    <div class="card shadow-sm p-4">
 
-<div class="mb-3">
+        <h2 class="text-center mb-4">
+            Borang Permohonan Cuti
+        </h2>
 
-    <label class="form-label">Nama Pemohon</label>
+        <?php if (isset($_GET['status']) && $_GET['status'] === 'success'): ?>
+            <div class="alert alert-success">
+                Permohonan berjaya disimpan!
+            </div>
+        <?php endif; ?>
 
-    <input type="text"
-           name="nama"
-           class="form-control"
-           placeholder="Masukkan nama pemohon"
-            required>
+        <!-- BORANG -->
+        <form action="proses.php" method="POST">
 
-</div>
+            <div class="mb-3">
+                <label class="form-label">Nama Pemohon</label>
+                <input type="text" name="nama"
+                       class="form-control"
+                       placeholder="Masukkan nama pemohon"
+                       required>
+            </div>
 
+            <div class="mb-3">
+                <label class="form-label">Kelas</label>
+                <input type="text" name="kelas"
+                       class="form-control"
+                       placeholder="Contoh: DIT4C"
+                       required>
+            </div>
 
-<div class="mb-3">
+            <div class="mb-3">
+                <label class="form-label">Tarikh Cuti</label>
+                <input type="date" name="tarikh_cuti"
+                       class="form-control"
+                       required>
+            </div>
 
-    <label class="form-label">Kelas</label>
+            <div class="mb-3">
+                <label class="form-label">Sebab Permohonan</label>
+                <textarea name="sebab"
+                          class="form-control"
+                          rows="4"
+                          placeholder="Nyatakan sebab permohonan"
+                          required></textarea>
+            </div>
 
-    <input type="text"
-           name="kelas"
-           class="form-control"
-           placeholder="Contoh: DIT4C"
-           required>
+            <div class="d-grid">
+                <button type="submit" class="btn btn-primary">
+                    Submit
+                </button>
+            </div>
 
-</div>
+        </form>
 
-<div class="mb-3">
+        <!-- PAPARAN DATA -->
+        <?php if ($paparan !== ''): ?>
 
-    <label class="form-label">Tarikh Cuti</label>
+            <hr>
 
-    <input type="date"
-           name="tarikh_cuti"
-           class="form-control"
-           required>
+            <h4 class="text-center mb-3">
+                Data <?php echo strtoupper(papar($paparan)); ?>
+            </h4>
 
-</div>
+            <?php if (!empty($mesej)): ?>
 
-<div class="mb-3">
+                <div class="alert alert-danger">
+                    <?php echo papar($mesej); ?>
+                </div>
 
-    <label class="form-label">Sebab Permohonan </label>
+            <?php elseif (!empty($data)): ?>
 
-    <textarea name="sebab"
-              class="form-control"
-              rows="4"
-              placeholder="Nyatakan sebab permohonan "
-              required></textarea>
+                <table class="table table-bordered">
 
-</div>
+                    <tr>
+                        <th>Nama Pemohon</th>
+                        <td><?php echo papar($data['nama']); ?></td>
+                    </tr>
 
-<div class="d-grid">
+                    <tr>
+                        <th>Kelas</th>
+                        <td><?php echo papar($data['kelas']); ?></td>
+                    </tr>
 
-    <button type="submit" class="btn btn-primary">
-        Submit
-    </button>
+                    <tr>
+                        <th>Tarikh Cuti</th>
+                        <td><?php echo papar($data['tarikh_cuti']); ?></td>
+                    </tr>
 
-</div>
+                    <tr>
+                        <th>Sebab Permohonan</th>
+                        <td><?php echo papar($data['sebab']); ?></td>
+                    </tr>
 
-</form>
+                </table>
+
+            <?php else: ?>
+
+                <div class="alert alert-warning text-center">
+                    Tiada data dijumpai.
+                    Sila submit borang terlebih dahulu.
+                </div>
+
+            <?php endif; ?>
+
+        <?php endif; ?>
+
+    </div>
+
 </div>
 
 </body>
