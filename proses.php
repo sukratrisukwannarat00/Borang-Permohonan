@@ -31,4 +31,66 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         die("Sila lengkapkan semua maklumat.");
     }
 
-    
+  // Simpan  Session
+    $_SESSION['permohonan'] = [
+        'nama' => $nama,
+        'no_pendaftaran' => $no_pendaftaran,
+        'kelas' => $kelas,
+        'tarikh_cuti' => $tarikh_cuti,
+        'sebab' => $sebab
+    ];
+
+    // Simpan dalam Cookies selama 30 hari
+    setcookie(
+        'permohonan',
+        json_encode($_SESSION['permohonan']),
+        time() + (86400 * 30),
+        '/'
+    );
+
+    // Simpan data dalam MySQL
+    $stmt = $conn->prepare(
+        "INSERT INTO permohonan
+        (nama, no_pendaftaran, kelas, tarikh_cuti, sebab)
+        VALUES (?, ?, ?, ?, ?)"
+    );
+
+    $stmt->bind_param(
+        "sssss",
+        $nama,
+        $no_pendaftaran,
+        $kelas,
+        $tarikh_cuti,
+        $sebab
+    );
+
+    if (!$stmt->execute()) {
+        die("Gagal menyimpan data: " . $stmt->error);
+    }
+
+    $stmt->close();
+    $conn->close();
+
+    // Paparkan halaman berjaya
+    header("Location: proses.php?status=success");
+    exit;
+}
+
+$conn->close();
+
+// Semak status permohonan
+if (
+    !isset($_GET['status']) ||
+    $_GET['status'] !== 'success' ||
+    !isset($_SESSION['permohonan'])
+) {
+    header("Location: index.php");
+    exit;
+}
+
+// Ambil data Session
+$data = $_SESSION['permohonan'];
+
+function papar($maklumat) {
+    return htmlspecialchars($maklumat, ENT_QUOTES, 'UTF-8');
+}
