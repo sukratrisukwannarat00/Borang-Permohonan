@@ -53,7 +53,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     );
 
     $stmt->bind_param(
-        "sssss",
+        "ssss",
         $nama,
         $kelas,
         $tarikh_cuti,
